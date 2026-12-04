@@ -10,6 +10,7 @@
     "ios": {
       "icon": "./assets/images/icon.png",
       "bundleIdentifier": "com.kodal.dogrudisiplin",
+      "appleTeamId": "MAPGGYPH37",
       "supportsTablet": false,
       "config": {
         "usesNonExemptEncryption": false
@@ -68,6 +69,12 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#14181F"
+    "backgroundColor": "#14181F",
+    "extra": {
+      "eas": {
+        "projectId": "aab17555-6001-4d86-a097-a442055a9e8a"
+      }
+    },
+    "owner": "oguzhankodal"
   }
 }
