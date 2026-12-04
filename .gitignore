@@ -47,3 +47,9 @@ example
 /modules/*/android/build
 # apple-targets bunları expo-target.config.js'ten her prebuild'de üretir
 /targets/*/Assets.xcassets
+
+# EAS imza bilgisi (yerelde oluşursa)
+credentials.json
+*.jks
+*.keystore
+!android/app/debug.keystore

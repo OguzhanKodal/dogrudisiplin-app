@@ -4,6 +4,11 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "org.jetbrains.kotlin.plugin.compose"
 
+// Yayın imzası telefon uygulamasınınkiyle aynı olmalı (Play aynı kayıtta iki ayrı anahtarı kabul etmez).
+// EAS derlemede anahtarı repo kökündeki credentials.json ile verir; telefon da onu kullanır.
+def eanahtar = rootProject.file('../credentials.json')
+def kimlik = eanahtar.exists() ? new groovy.json.JsonSlurper().parse(eanahtar).android.keystore : null
+
 android {
     namespace "com.kodal.dogrudisiplin.saat"
     compileSdk rootProject.ext.compileSdkVersion
@@ -24,12 +29,21 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        if (kimlik != null) {
+            yayin {
+                def yol = java.nio.file.Paths.get(kimlik.keystorePath)
+                storeFile yol.isAbsolute() ? yol.toFile() : rootProject.file('..').toPath().resolve(yol).toFile()
+                storePassword kimlik.keystorePassword
+                keyAlias kimlik.keyAlias
+                keyPassword kimlik.containsKey('keyPassword') ? kimlik.keyPassword : kimlik.keystorePassword
+            }
+        }
     }
     buildTypes {
         debug { signingConfig signingConfigs.debug }
         release {
-            // Yayın imzası telefon uygulamasıyla aynı anahtar olmalı (EAS / Play App Signing).
-            signingConfig signingConfigs.debug
+            // credentials.json yoksa (yerel deneme) hata ayıklama anahtarı.
+            signingConfig kimlik != null ? signingConfigs.yayin : signingConfigs.debug
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')

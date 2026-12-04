@@ -4,7 +4,13 @@
     "appVersionSource": "remote"
   },
   "build": {
+    "temel": {
+      "ios": {
+        "scheme": "DogruDisiplin"
+      }
+    },
     "development": {
+      "extends": "temel",
       "developmentClient": true,
       "distribution": "internal",
       "android": {
@@ -18,13 +24,22 @@
       }
     },
     "preview": {
+      "extends": "temel",
       "distribution": "internal",
       "android": {
         "buildType": "apk"
       }
     },
     "production": {
+      "extends": "temel",
       "autoIncrement": true
+    },
+    "saat-android": {
+      "extends": "temel",
+      "android": {
+        "gradleCommand": ":wear:bundleRelease",
+        "applicationArchivePath": "wear/build/outputs/bundle/release/*.aab"
+      }
     }
   },
   "submit": {
