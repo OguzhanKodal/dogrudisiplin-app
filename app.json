@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Doğru Disiplin",
+    "name": "Dogru Disiplin",
     "slug": "dogrudisiplin",
     "version": "1.0.0",
     "orientation": "default",
@@ -63,7 +63,11 @@
       "expo-asset",
       "expo-image",
       "@bacons/apple-targets",
-      "./plugins/wear-os"
+      "./plugins/wear-os",
+      [
+        "./plugins/gorunen-ad",
+        "Doğru Disiplin"
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
